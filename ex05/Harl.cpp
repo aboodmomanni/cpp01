@@ -1,6 +1,6 @@
 #include "Harl.hpp"
 #include <iostream>
-
+#include <map>
 void Harl::debug(void)
 {
 	std::cout << "[ DEBUG ]" << std::endl;
@@ -27,12 +27,16 @@ void Harl::error(void)
 
 void Harl::complain(std::string level)
 {
-	if (level == "debug")
-		this->debug();
-	else if (level == "info")
-		this->info();
-	else if (level == "warning")
-		this->warning();
-	else if (level == "error")
-		this->error();
+	typedef void (Harl::*FuncPtr)(void);
+	
+	std::map<std::string, FuncPtr> complaints;
+	complaints["DEBUG"] = &Harl::debug;
+	complaints["INFO"] = &Harl::info;
+	complaints["WARNING"] = &Harl::warning;
+	complaints["ERROR"] = &Harl::error;
+
+	if (complaints.find(level) != complaints.end())
+		(this->*complaints[level])();
+	else
+		std::cout << "[ Probably complaining about insignificant problems ]" << std::endl;
 }
