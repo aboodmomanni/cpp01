@@ -27,27 +27,16 @@ void Harl::error(void)
 
 void Harl::complain(std::string level)
 {
-    if (level.empty())
-    {
-        std::cout << "[ Probably complaining about insignificant problems ]" << std::endl;
-        return;
-    }
+    typedef void (Harl::*FuncPtr)(void);
     
-    switch (level[0])
-    {
-        case 'D':
-            debug();
-            // fall through
-        case 'I':
-            info();
-            // fall through
-        case 'W':
-            warning();
-            // fall through
-        case 'E':
-            error();
-            break;
-        default:
-            std::cout << "[ Probably complaining about insignificant problems ]" << std::endl;
-    }
+    std::map<std::string, FuncPtr> complaints;
+    complaints["DEBUG"] = &Harl::debug;
+    complaints["INFO"] = &Harl::info;
+    complaints["WARNING"] = &Harl::warning;
+    complaints["ERROR"] = &Harl::error;
+
+    if (complaints.find(level) != complaints.end())
+        (this->*complaints[level])();
+    else
+        std::cout << "[ Probably complaining about insignificant problems ]" << std::endl;
 }

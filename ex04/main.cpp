@@ -25,13 +25,10 @@ int main(int argc, char *argv[])
 	std::string filename = argv[1];
 	std::string s1 = argv[2];
 	std::string s2 = argv[3];
-	if (s1.empty() || s2.empty())
+	if (s1.empty())
 	{
-		if (s1.empty())
-			std::cerr << "s1 is empty" << std::endl;
-		if (s2.empty())
-			std::cerr << "s2 is empty" << std::endl;
-		return 1;
+   		 std::cerr << "s1 is empty" << std::endl;
+   	 	return (1);
 	}
 	std::ifstream infile(filename.c_str());
 	if (!infile.is_open())
@@ -58,6 +55,5 @@ int main(int argc, char *argv[])
 	}
 	outfile << cont;
 	outfile.close();
-	std::cout << "outfile: " << replaced_file << std::endl;
 	return 0;
 }
