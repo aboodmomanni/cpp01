@@ -39,7 +39,6 @@ int main(int argc, char *argv[])
 		std::cerr << "can't open file:"<< filename<<std::endl;
 		return 1;
 	}
-
 	std::string cont;
 	std::string line;
 	while (std::getline(infile, line))
